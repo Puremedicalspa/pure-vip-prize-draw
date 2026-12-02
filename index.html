@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F0F10">
+<meta name="robots" content="noindex">
+<title>Your gift is waiting | PURE Medical Spa Prize Bowl</title>
+<meta name="description" content="A gift from PURE Medical Spa. Shuffle the bowl and pick your prize.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Overpass:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero.webp">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="bg" aria-hidden="true">
+  <img class="bg__img" src="assets/hero.webp" alt="" width="720" height="1080">
+  <div class="bg__veil"></div>
+  <div class="bg__drift" id="drift"></div>
+</div>
+
+<header class="top">
+  <img class="top__logo" src="assets/logo-reverse.webp" alt="PURE Medical Spa" width="384" height="133">
+  <button class="sound" id="soundBtn" type="button" aria-pressed="false" aria-label="Sound off. Turn sound on">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><g class="sound__on"><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g><g class="sound__off"><path d="M17 9.5l5 5M22 9.5l-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></svg>
+    <span class="sound__label">Sound</span>
+  </button>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- LOADING -->
+  <section class="screen is-active" id="s-loading" aria-label="Loading">
+    <div class="loader" role="status"><span class="loader__ring" aria-hidden="true"></span><span class="loader__txt">Opening your envelope</span></div>
+  </section>
+
+  <!-- 1. INTRO -->
+  <section class="screen" id="s-intro" aria-labelledby="intro-h">
+    <div class="intro">
+      <p class="eyebrow rise" style="--d:0"><span data-cfg="campaign.eyebrow"></span><span class="eyebrow__dot" aria-hidden="true"></span>VIP</p>
+      <h1 class="intro__h rise" id="intro-h" tabindex="-1" style="--d:1">You're <em>in.</em></h1>
+      <p class="intro__total rise" style="--d:2" data-cfg="campaign.headlineTotal"></p>
+      <div class="pool rise" style="--d:3">
+        <span class="pool__num" id="poolNum" aria-hidden="true">0</span>
+        <span class="pool__label">prizes across our three PURE bowls. <b id="introBowl">78 are waiting in yours.</b></span>
+      </div>
+      <p class="lead rise" style="--d:4" id="introLead">Thank you for being part of the PURE family. A gift is waiting for you in the PURE bowl. Shuffle it, pick your coupon and see what you drew.</p>
+      <div class="rise" style="--d:5">
+        <button class="btn btn--gold btn--wide" type="button" id="startBtn">Let's play</button>
+      </div>
+      <p class="intro__steps rise" style="--d:6"><span>Shuffle the bowl</span><i aria-hidden="true"></i><span>Pick your coupon</span><i aria-hidden="true"></i><span>Claim it</span></p>
+    </div>
+  </section>
+
+  <!-- 2. DRAW -->
+  <section class="screen" id="s-draw" aria-labelledby="draw-h">
+    <div class="wrap wrap--draw">
+      <p class="step" id="drawStep">Step 1 of 2 <span aria-hidden="true">·</span> <span id="drawLoc"></span> bowl</p>
+      <h2 class="h2" id="draw-h" tabindex="-1">Choose your prize</h2>
+      <p class="lead" id="drawLead">Shuffle the bowl, then pick the coupon that's calling your name.</p>
+      <div class="bowl" id="bowl">
+        <div class="bowl__count"><b id="bowlCount" aria-hidden="true">0</b><span>coupons in the bowl</span></div>
+        <div class="stage" id="stage">
+          <svg class="stage__svg" viewBox="0 0 400 470" aria-hidden="true">
+            <defs>
+              <radialGradient id="pzGlow" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#A68F69" stop-opacity=".32"/><stop offset="1" stop-color="#A68F69" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse cx="200" cy="270" rx="240" ry="200" fill="url(#pzGlow)"/>
+            <path d="M48 150 C48 330 125 410 200 410 C275 410 352 330 352 150 Z" fill="rgba(20,20,22,.78)" stroke="rgba(196,175,140,.6)" stroke-width="1.5"/>
+            <ellipse cx="200" cy="150" rx="152" ry="24" fill="rgba(10,10,11,.85)" stroke="rgba(196,175,140,.75)" stroke-width="1.5"/>
+          </svg>
+          <div class="stage__items" id="items"></div>
+          <svg class="stage__svg stage__svg--front" viewBox="0 0 400 470" aria-hidden="true">
+            <defs>
+              <linearGradient id="pzGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3F2F0" stop-opacity=".30"/><stop offset=".45" stop-color="#F3F2F0" stop-opacity=".05"/><stop offset="1" stop-color="#A68F69" stop-opacity=".22"/></linearGradient>
+              <linearGradient id="pzFoot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4AF8C"/><stop offset="1" stop-color="#7d6a49"/></linearGradient>
+            </defs>
+            <path d="M48 150 C48 330 125 410 200 410 C275 410 352 330 352 150" fill="url(#pzGlass)" stroke="rgba(243,242,240,.38)" stroke-width="1.5"/>
+            <path d="M74 205 C84 290 120 350 168 378" fill="none" stroke="rgba(243,242,240,.45)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M322 232 C316 280 300 320 282 346" fill="none" stroke="rgba(243,242,240,.22)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M48 150 A152 24 0 0 0 352 150" fill="none" stroke="rgba(243,242,240,.55)" stroke-width="1.5"/>
+            <path d="M178 408 L222 408 L232 428 L168 428Z" fill="url(#pzFoot)"/>
+            <ellipse cx="200" cy="436" rx="86" ry="11" fill="url(#pzFoot)"/>
+            <ellipse cx="200" cy="432" rx="86" ry="11" fill="none" stroke="rgba(243,242,240,.35)"/>
+          </svg>
+          <div class="fan" id="fan" role="group" aria-label="Pick a coupon"></div>
+        </div>
+      </div>
+      <div class="reveal" id="reveal" hidden>
+        <p class="reveal__kicker" id="revealKicker">You won</p>
+        <div class="coupon-slot" id="revealCoupon"></div>
+        <button class="btn btn--gold btn--wide" type="button" id="claimBtn">Claim my prize</button>
+      </div>
+      <div class="draw-act" id="drawAct">
+        <button class="btn btn--gold btn--wide" type="button" id="drawBtn">Shuffle the bowl</button>
+      </div>
+      <details class="inbowl" id="inbowl">
+        <summary><span>What's in the <span id="inbowlLoc"></span> bowl</span></summary>
+        <ul class="inbowl__list" id="inbowlList"></ul>
+        <p class="inbowl__fine">One prize per purchase while supplies last. Coupons have no cash value and cannot be combined with other offers.</p>
+      </details>
+      <div class="sr" id="drawLive" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 3. CLAIM FORM -->
+  <section class="screen" id="s-claim" aria-labelledby="claim-h">
+    <div class="wrap wrap--form">
+      <p class="step">Step 2 of 2</p>
+      <h2 class="h2" id="claim-h" tabindex="-1">Claim your prize</h2>
+      <p class="lead">Tell us who you are and we'll add this prize to your PURE account.</p>
+      <div class="mini" id="claimMini"></div>
+      <form class="form" id="claimForm" novalidate>
+        <div class="field">
+          <label for="f-name">First and last name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+          <p class="field__err" id="e-name"></p>
+        </div>
+        <div class="field">
+          <label for="f-phone">Mobile number</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(208) 555 0123" required>
+          <p class="field__err" id="e-phone"></p>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required>
+          <p class="field__err" id="e-email"></p>
+        </div>
+        <fieldset class="field">
+          <legend>Your PURE location</legend>
+          <div class="seg" id="locSeg"></div>
+          <p class="field__hint" id="locHint"></p>
+          <p class="field__err" id="e-location"></p>
+        </fieldset>
+        <label class="check">
+          <input type="checkbox" id="f-rules" required>
+          <span>I agree to the <a href="rules.html" target="_blank" rel="noopener">Official Rules</a> and to receive texts from PURE about my prize.</span>
+        </label>
+        <p class="field__err" id="e-rules"></p>
+        <button class="btn btn--gold btn--wide" type="submit" id="submitBtn">Claim my prize</button>
+        <p class="form__note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 4. RESULT -->
+  <section class="screen" id="s-result" aria-labelledby="result-h">
+    <div class="wrap wrap--result">
+      <p class="eyebrow"><span>Prize claimed</span></p>
+      <h2 class="h2" id="result-h" tabindex="-1">Enjoy, <span id="resName">VIP</span>.</h2>
+      <div class="coupon-slot coupon-slot--big" id="resCoupon"></div>
+      <div class="redeem">
+        <p class="redeem__how" data-cfg="campaign.howToRedeem"></p>
+        <div class="zcode" id="zBox">
+          <p class="zcode__label">Show this code at check in</p>
+          <p class="zcode__code" id="zCode" aria-describedby="zMeta"></p>
+          <dl class="zcode__meta" id="zMeta">
+            <div><dt>Guest</dt><dd id="zName"></dd></div>
+            <div><dt>Game code</dt><dd id="resCode"></dd></div>
+            <div><dt>Location</dt><dd id="zLoc"></dd></div>
+          </dl>
+        </div>
+        <div class="redeem__actions">
+          <a class="btn btn--gold btn--wide" id="bookBtn" href="#">Book appointment</a>
+          <button class="btn btn--line btn--wide" type="button" id="saveBtn">Save coupon</button>
+        </div>
+        <p class="share__note" id="saveNote" role="status" aria-live="polite"></p>
+        <p class="redeem__line" data-cfg="campaign.redeemLine"></p>
+        <p class="redeem__exp"><span id="resExp"></span>. <span data-cfg="campaign.couponFine"></span></p>
+      </div>
+
+      <article class="card card--entry">
+        <p class="card__eyebrow">Redeem at</p>
+        <h3 class="card__h" id="resLoc"></h3>
+        <p class="card__body" id="resAddr"></p>
+        <a class="btn btn--line" id="resCall" href="#">Call to book</a>
+      </article>
+
+      <article class="card">
+        <p class="card__eyebrow">Share the fun</p>
+        <h3 class="card__h">Tell your people</h3>
+        <div class="share">
+          <button class="btn btn--gold" type="button" id="shareBtn">Share</button>
+          <a class="btn btn--line" id="fbShare" href="#" target="_blank" rel="noopener">Facebook</a>
+          <button class="btn btn--line" type="button" id="igShare">Instagram</button>
+        </div>
+        <p class="share__note" id="shareNote" role="status" aria-live="polite"></p>
+      </article>
+
+      <article class="card card--refer">
+        <p class="card__eyebrow">Bring a friend</p>
+        <h3 class="card__h">Your friends deserve a prize too</h3>
+        <p class="card__body">Share the love. You earn bonus PURE POINTS for every friend you refer to PURE.</p>
+        <a class="btn btn--line" id="referBtn" href="#">Text a friend</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- INVALID / MISSING CODE -->
+  <section class="screen" id="s-invalid" aria-labelledby="inv-h">
+    <div class="wrap wrap--form">
+      <p class="eyebrow"><span data-cfg="campaign.eyebrow"></span><span class="eyebrow__dot" aria-hidden="true"></span>VIP</p>
+      <h2 class="h2" id="inv-h" tabindex="-1">Let's find your prize</h2>
+      <p class="lead" id="invLead">Check the link in your text from PURE, or call us and we'll sort it out.</p>
+      <form class="form form--code" id="codeForm" novalidate>
+        <div class="field">
+          <label for="f-code">Your code</label>
+          <input id="f-code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="MER 7K4QXP">
+          <p class="field__err" id="e-code"></p>
+        </div>
+        <button class="btn btn--gold btn--wide" type="submit">Open my prize</button>
+      </form>
+      <ul class="calls" id="calls"></ul>    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot__small">PURE Medical Spa <span aria-hidden="true">·</span> Meridian <span aria-hidden="true">·</span> Hailey <span aria-hidden="true">·</span> <span style="white-space:nowrap">Coeur d'Alene</span></p>
+</footer>
+
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+<script src="js/config.js"></script>
+<script src="js/codes-data.js"></script>
+<script src="js/lookup.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
